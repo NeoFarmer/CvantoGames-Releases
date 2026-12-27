@@ -21,12 +21,13 @@ https://github.com/NeoFarmer/CvantoGames-Releases/releases/latest/download/Cvant
 **Требования:** Windows 10/11 x64, около 2 ГБ свободного места. Для комфортной
 игры рекомендуется 8 ГБ ОЗУ.
 
-## Что нового в 2.0.5 — Rust Edition
+## Что нового в 2.0.6 — Rust Edition
 
 - Лаунчер полностью переписан на **Rust** (egui/eframe): один нативный exe,
   без C#-движка и Tauri-оболочки.
 - Крупная арт-карточка Blockbound с градиентной плашкой и подписями.
 - Акцентный заголовок, фоновые кольца и сетка, акцентная полоса в новостях.
+- **Тема загрузочного экрана**: выбранная в настройках тема «Графит / Лес / Лёд» меняет и экран загрузки Minecraft.
 - **Исправлен запуск Minecraft**: возвращён `-XX:+UnlockExperimentalVMOptions` перед G1-флагами — ошибка Java Virtual Machine Launcher устранена.
 - **Сборка 3.4.0**: рюкзаки Sophisticated Backpacks, TreeChopper, PlayerName Styler, Xaero Head Tracker (аватарки друзей на карте).
 - **Автообновление лаунчера**: кнопка «Обновить лаунчер» теперь скачивает, проверяет SHA-256 и устанавливает новую версию с перезапуском.
@@ -60,7 +61,7 @@ https://github.com/NeoFarmer/CvantoGames-Releases/releases/latest/download/Cvant
 
 `https://github.com/NeoFarmer/CvantoGames-Releases/releases/latest/download/CvantoGamesLauncher-Setup.exe`
 
-В релизе **2.0.5** лежат установщик, полный архив, пакет самообновления,
+В релизе **2.0.6** лежат установщик, полный архив, пакет самообновления,
 манифесты лаунчера и сборки, скриншоты и `SHA256SUMS.txt`.
 Полный игровой пакет 3.3.0 и патч 3.2.0 → 3.3.0 лежат в релизе **v1.6.0**;
 текущий `update.json` ссылается на них. Так обновление лаунчера и сборки
