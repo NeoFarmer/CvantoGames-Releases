@@ -21,12 +21,14 @@ https://github.com/NeoFarmer/CvantoGames-Releases/releases/latest/download/Cvant
 **Требования:** Windows 10/11 x64, около 2 ГБ свободного места. Для комфортной
 игры рекомендуется 8 ГБ ОЗУ.
 
-## Что нового в 2.0.2 — Rust Edition
+## Что нового в 2.0.3 — Rust Edition
 
 - Лаунчер полностью переписан на **Rust** (egui/eframe): один нативный exe,
   без C#-движка и Tauri-оболочки.
 - Крупная арт-карточка Blockbound с градиентной плашкой и подписями.
 - Акцентный заголовок, фоновые кольца и сетка, акцентная полоса в новостях.
+- Убраны номера у бокового меню, новый официальный арт Create Aeronautics.
+- Игровой загрузочный экран и главное меню Minecraft 3.3.1 в графит/малиновом стиле.
 - Три темы на выбор в настройках: «Графит», «Лес», «Лёд».
 - Закруглённые внешние углы окна, исправленный профиль игрока.
 - Главный экран «Твой мир. Твои правила.», кнопки «Играть» и «Проверить»,
@@ -40,7 +42,7 @@ https://github.com/NeoFarmer/CvantoGames-Releases/releases/latest/download/Cvant
 ## Что входит
 
 - **CvantoGames Launcher 2.0.0** — Rust-лаунчер в стиле Majestic Edition.
-- **Сборка CvantoGames 3.3.0** — 153 мода, Create Aeronautics, шейдеры
+- **Сборка CvantoGames 3.3.1** — 153 мода, Create Aeronautics, шейдеры
   MakeUp Ultra Fast 9.6b / 9.5g, BSL, Photon, Complementary, русская
   локализация, собственное главное меню и экран загрузки.
 - **Java 21** и всё необходимое для запуска.
@@ -54,7 +56,7 @@ https://github.com/NeoFarmer/CvantoGames-Releases/releases/latest/download/Cvant
 
 `https://github.com/NeoFarmer/CvantoGames-Releases/releases/latest/download/CvantoGamesLauncher-Setup.exe`
 
-В релизе **2.0.2** лежат установщик, полный архив, пакет самообновления,
+В релизе **2.0.3** лежат установщик, полный архив, пакет самообновления,
 манифесты лаунчера и сборки, скриншоты и `SHA256SUMS.txt`.
 Полный игровой пакет 3.3.0 и патч 3.2.0 → 3.3.0 лежат в релизе **v1.6.0**;
 текущий `update.json` ссылается на них. Так обновление лаунчера и сборки
