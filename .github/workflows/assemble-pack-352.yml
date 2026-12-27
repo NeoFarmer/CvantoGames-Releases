@@ -1,0 +1,54 @@
+name: Assemble CvantoGames 3.5.2 release asset
+on:
+  push:
+    branches: [assemble-pack-3.5.2]
+permissions:
+  contents: write
+jobs:
+  assemble:
+    runs-on: windows-latest
+    timeout-minutes: 12
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Assemble verified release archive
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $headers = @{ Authorization = "Bearer $env:GH_TOKEN"; 'User-Agent' = 'CvantoGames Release Workflow'; 'X-GitHub-Api-Version' = '2022-11-28' }
+          $api = 'https://api.github.com/repos/NeoFarmer/CvantoGames-Releases'
+          $release = Invoke-RestMethod "$api/releases/499896977" -Headers $headers
+          if (!$release.draft -or $release.tag_name -ne 'pack-v3.5.2') { throw 'Unexpected target release state' }
+          $pack = 'CvantoGames-Pack-3.5.2.zip'
+          if ($release.assets.name -contains $pack) { throw 'Archive already exists' }
+          Invoke-WebRequest 'https://github.com/NeoFarmer/CvantoGames-Releases/releases/download/pack-v3.5.1/CvantoGames-Pack-3.5.1.zip' -OutFile $pack -TimeoutSec 300
+          if ((Get-FileHash $pack).Hash.ToLowerInvariant() -ne 'b18fb42ea1e65b2b556898795a9c52d5f1ebcbe17f31987e5073c68d88573b74') { throw 'Base pack hash mismatch' }
+          $assetHeaders = $headers.Clone()
+          $assetHeaders.Accept = 'application/octet-stream'
+          $delta = $release.assets | Where-Object name -eq 'CvantoGames-Patch-3.5.1-to-3.5.2.zip'
+          if (!$delta -or $delta.state -ne 'uploaded') { throw 'Missing delta package' }
+          Invoke-WebRequest "$api/releases/assets/$($delta.id)" -Headers $assetHeaders -OutFile 'delta.zip' -TimeoutSec 90
+          if ((Get-FileHash 'delta.zip').Hash.ToLowerInvariant() -ne '1b238356a015e3792863650546ec08b79c56f932f0836b495438beec096af1d6') { throw 'Delta hash mismatch' }
+          Add-Type -AssemblyName System.IO.Compression.FileSystem
+          $source = [IO.Compression.ZipFile]::OpenRead((Join-Path $PWD 'delta.zip'))
+          $target = [IO.Compression.ZipFile]::Open((Join-Path $PWD $pack), [IO.Compression.ZipArchiveMode]::Update)
+          try {
+            foreach ($entry in $source.Entries) {
+              if (!$entry.Name) { continue }
+              $old = $target.GetEntry($entry.FullName)
+              if (!$old) { throw "Missing base path: $($entry.FullName)" }
+              $old.Delete()
+              $new = $target.CreateEntry($entry.FullName, [IO.Compression.CompressionLevel]::Optimal)
+              $new.LastWriteTime = $entry.LastWriteTime
+              $input = $entry.Open()
+              $output = $new.Open()
+              try { $input.CopyTo($output) } finally { $output.Dispose(); $input.Dispose() }
+            }
+          } finally { $target.Dispose(); $source.Dispose() }
+          $archiveHash = (Get-FileHash $pack).Hash.ToLowerInvariant()
+          "Archive SHA-256: $archiveHash"
+          if ($archiveHash -ne '7aa4432506244047f71dd085e6474dfebc909f386921772ed2bb0535fea4af15') { throw 'The rebuilt archive differs from the verified release file' }
+          $upload = $release.upload_url.Split('{')[0] + '?name=' + $pack
+          $uploaded = Invoke-RestMethod $upload -Method Post -Headers $headers -ContentType 'application/octet-stream' -InFile $pack -TimeoutSec 300
+          if ($uploaded.state -ne 'uploaded' -or $uploaded.digest -ne "sha256:$archiveHash") { throw 'Upload not verified' }
+          "Uploaded $($uploaded.name): $($uploaded.size) bytes"
