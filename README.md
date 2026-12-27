@@ -13,7 +13,7 @@ https://github.com/NeoFarmer/CvantoGames-Releases/releases/latest/download/Cvant
 1. Скачайте `CvantoGamesLauncher-Setup.exe` и запустите его.
 2. Пройдите русский мастер установки («Далее → Установить → Запустить»).
 3. Права администратора не нужны; ярлыки появятся на рабочем столе и в меню «Пуск».
-4. При первом запуске лаунчер проверит обновления. Нажмите «Установить 3.4.5» или «Обновить до 3.4.5».
+4. При первом запуске лаунчер проверит обновления. Установите сборку или нажмите «Обновить», если она уже есть.
 5. Нажмите **«Играть»**.
 
 Миры и настройки хранятся отдельно — в `%APPDATA%\CvantoGames`.
@@ -21,9 +21,9 @@ https://github.com/NeoFarmer/CvantoGames-Releases/releases/latest/download/Cvant
 **Требования:** Windows 10/11 x64, около 2 ГБ свободного места. Для комфортной
 игры рекомендуется 8 ГБ ОЗУ.
 
-## Лаунчер 2.1.0 и сборка 3.4.5
+## Лаунчер 2.3.1 и сборка 3.5.2
 
-«Проверить» находится рядом с «Играть». Лаунчер показывает этапы запуска, а экран Minecraft — факт о сборке. Переход с 3.4.0–3.4.4 использует патчи. Повторная попытка может продолжить прерванную загрузку, если сервер поддерживает HTTP Range.
+«Проверить» находится рядом с «Играть». Лаунчер показывает этапы запуска, а экран Minecraft — факт о сборке. Переход с 3.5.0 и 3.5.1 использует патчи. Повторная попытка может продолжить прерванную загрузку, если сервер поддерживает HTTP Range.
 
 ## Что нового в 2.0.6 — Rust Edition
 
@@ -50,8 +50,8 @@ https://github.com/NeoFarmer/CvantoGames-Releases/releases/latest/download/Cvant
 
 ## Что входит
 
-- **CvantoGames Launcher 2.0.0** — Rust-лаунчер в стиле Majestic Edition.
-- **Сборка CvantoGames 3.4.0** — 161 мод, Create Aeronautics, шейдеры
+- **CvantoGames Launcher 2.3.1** — лаунчер для Windows.
+- **Сборка CvantoGames 3.5.2** — 79 квестов, Create Aeronautics, шейдеры
   MakeUp Ultra Fast 9.6b / 9.5g, BSL, Photon, Complementary, русская
   локализация, собственное главное меню и экран загрузки.
 - **Java 21** и всё необходимое для запуска.
@@ -65,7 +65,7 @@ https://github.com/NeoFarmer/CvantoGames-Releases/releases/latest/download/Cvant
 
 `https://github.com/NeoFarmer/CvantoGames-Releases/releases/latest/download/CvantoGamesLauncher-Setup.exe`
 
-В релизе 2.1.0 доступны установщик, архив лаунчера, игровой пакет 3.4.5, патчи и манифесты обновлений.
+В [текущем релизе](https://github.com/NeoFarmer/CvantoGames-Releases/releases/latest) доступны установщик, сборка, патчи и серверные архивы.
 
 ## Обновления
 
